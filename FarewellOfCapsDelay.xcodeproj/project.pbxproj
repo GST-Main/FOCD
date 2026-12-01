@@ -6,35 +6,22 @@
 	objectVersion = 70;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		1A2F19E02EB4E41B00A8A01B /* PreferenceHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2F19DF2EB4E41B00A8A01B /* PreferenceHelper.swift */; };
-		1A7806C32C71F88C0080D50A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A7806C22C71F88C0080D50A /* AppDelegate.swift */; };
-		1A7806C72C71F88C0080D50A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A7806C62C71F88C0080D50A /* Assets.xcassets */; };
-		1A7806D22C71F94B0080D50A /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A7806D12C71F94B0080D50A /* main.swift */; };
-		1A7806D52C72014D0080D50A /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1A7806D32C72014D0080D50A /* Main.storyboard */; };
-		1A7806D72C7205020080D50A /* InputManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A7806D62C7205020080D50A /* InputManager.swift */; };
-		1A7806D92C720C550080D50A /* InputSourceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A7806D82C720C550080D50A /* InputSourceManager.swift */; };
-		1AF8EAA02CF1A32900E14740 /* UserDefaultWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF8EA9F2CF1A32900E14740 /* UserDefaultWrapper.swift */; };
-		1AFBF1472EBB7BD200A66535 /* PreferenceDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AFBF1462EBB7BD200A66535 /* PreferenceDialog.swift */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXFileReference section */
-		1A2F19DF2EB4E41B00A8A01B /* PreferenceHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferenceHelper.swift; sourceTree = "<group>"; };
 		1A7806BF2C71F88C0080D50A /* FOCD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FOCD.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		1A7806C22C71F88C0080D50A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		1A7806C62C71F88C0080D50A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		1A7806CB2C71F88C0080D50A /* FarewellOfCapsDelay.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FarewellOfCapsDelay.entitlements; sourceTree = "<group>"; };
-		1A7806D12C71F94B0080D50A /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
-		1A7806D42C72014D0080D50A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		1A7806D62C7205020080D50A /* InputManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputManager.swift; sourceTree = "<group>"; };
-		1A7806D82C720C550080D50A /* InputSourceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputSourceManager.swift; sourceTree = "<group>"; };
-		1ADDFE362C7245E800C20D73 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		1AF8EA9F2CF1A32900E14740 /* UserDefaultWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultWrapper.swift; sourceTree = "<group>"; };
-		1AFBF1462EBB7BD200A66535 /* PreferenceDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferenceDialog.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		1AD8197D30BEED7D000EB4A3 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 1A7806BE2C71F88C0080D50A /* FarewellOfCapsDelay */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		1A2E415D2D994EA8007924D8 /* PopupFix */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = PopupFix; sourceTree = "<group>"; };
+		1AD8196E30BEED7C000EB4A3 /* FarewellOfCapsDelay */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (1AD8197D30BEED7D000EB4A3 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = FarewellOfCapsDelay; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -51,7 +38,7 @@
 		1A7806B62C71F88C0080D50A = {
 			isa = PBXGroup;
 			children = (
-				1A7806C12C71F88C0080D50A /* FarewellOfCapsDelay */,
+				1AD8196E30BEED7C000EB4A3 /* FarewellOfCapsDelay */,
 				1A7806C02C71F88C0080D50A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -62,25 +49,6 @@
 				1A7806BF2C71F88C0080D50A /* FOCD.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		1A7806C12C71F88C0080D50A /* FarewellOfCapsDelay */ = {
-			isa = PBXGroup;
-			children = (
-				1A2E415D2D994EA8007924D8 /* PopupFix */,
-				1A7806D12C71F94B0080D50A /* main.swift */,
-				1A7806C22C71F88C0080D50A /* AppDelegate.swift */,
-				1A7806D62C7205020080D50A /* InputManager.swift */,
-				1A7806D82C720C550080D50A /* InputSourceManager.swift */,
-				1AF8EA9F2CF1A32900E14740 /* UserDefaultWrapper.swift */,
-				1A2F19DF2EB4E41B00A8A01B /* PreferenceHelper.swift */,
-				1AFBF1462EBB7BD200A66535 /* PreferenceDialog.swift */,
-				1ADDFE362C7245E800C20D73 /* Info.plist */,
-				1A7806C62C71F88C0080D50A /* Assets.xcassets */,
-				1A7806D32C72014D0080D50A /* Main.storyboard */,
-				1A7806CB2C71F88C0080D50A /* FarewellOfCapsDelay.entitlements */,
-			);
-			path = FarewellOfCapsDelay;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -99,7 +67,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				1A2E415D2D994EA8007924D8 /* PopupFix */,
+				1AD8196E30BEED7C000EB4A3 /* FarewellOfCapsDelay */,
 			);
 			name = FarewellOfCapsDelay;
 			productName = FuckOffCapsDelay;
@@ -114,7 +82,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1540;
-				LastUpgradeCheck = 2610;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					1A7806BE2C71F88C0080D50A = {
 						CreatedOnToolsVersion = 15.4;
@@ -144,8 +112,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1A7806C72C71F88C0080D50A /* Assets.xcassets in Resources */,
-				1A7806D52C72014D0080D50A /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -156,28 +122,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1A2F19E02EB4E41B00A8A01B /* PreferenceHelper.swift in Sources */,
-				1A7806D72C7205020080D50A /* InputManager.swift in Sources */,
-				1AF8EAA02CF1A32900E14740 /* UserDefaultWrapper.swift in Sources */,
-				1AFBF1472EBB7BD200A66535 /* PreferenceDialog.swift in Sources */,
-				1A7806C32C71F88C0080D50A /* AppDelegate.swift in Sources */,
-				1A7806D92C720C550080D50A /* InputSourceManager.swift in Sources */,
-				1A7806D22C71F94B0080D50A /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXVariantGroup section */
-		1A7806D32C72014D0080D50A /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				1A7806D42C72014D0080D50A /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		1A7806CC2C71F88C0080D50A /* Debug */ = {
@@ -328,7 +276,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.GST.focd;
 				PRODUCT_NAME = FOCD;
@@ -365,7 +313,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
 				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.GST.focd;
 				PRODUCT_NAME = FOCD;
