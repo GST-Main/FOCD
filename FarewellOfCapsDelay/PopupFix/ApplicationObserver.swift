@@ -59,7 +59,6 @@ final class ApplicationObserver {
             $0.subscribe(workspaceSubject)
                 .store(in: &workspaceSubscriptions)
         }
-        
         // TODO: 화면이 꺼졌다 켜져도 계속해서 작동하는 지 확인
         let appStateSubscription = appStatePublisher
             .subscribe(on: DispatchQueue.global())

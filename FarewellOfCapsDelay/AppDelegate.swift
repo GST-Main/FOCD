@@ -5,13 +5,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     var statusBar: NSStatusBar!
     var statusBarItem: NSStatusItem?
     let statusBarMenu: NSMenu = NSMenu()
-    let inputManager = InputManager.shared
-    let popupFix = PopupFix.shared
+    let inputManager: InputManager
+    let popupFix: PopupFix
     
     @UserDefault(key: "com.GST.focd.pref.showStatusMenuItem")
     var showStatusMenuItem: Bool = true
     @UserDefault(key: "com.GST.focd.pref.fixPopup")
     var fixPopup: Bool = false
+    
+    @MainActor
+    override init() {
+        inputManager = InputManager.shared
+        popupFix = PopupFix.shared
+        super.init()
+    }
     
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         // Show hidden status bar icon on duplicated launching
@@ -170,31 +177,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         
         return true
     }
-
+    
+    @MainActor
     @objc func setInputSourceEnglish() {
         if InputSourceManager.currentInputSource != .english {
             InputSourceManager.setInputSource(to: .english)
         }
     }
     
+    @MainActor
     @objc func setInputSourceKorean() {
         if InputSourceManager.currentInputSource != .korean {
             InputSourceManager.setInputSource(to: .korean)
         }
     }
     
+    @MainActor
     @objc func setInputSourceJapanese() {
         if InputSourceManager.currentInputSource != .japanese {
             InputSourceManager.setInputSource(to: .japanese)
         }
     }
     
+    @MainActor
     @objc func setInputSourceChinese() {
         if InputSourceManager.currentInputSource != .chinese {
             InputSourceManager.setInputSource(to: .chinese)
         }
     }
     
+    @MainActor
     @objc func togglePopupFix() {
         if fixPopup {
             popupFix.stop()

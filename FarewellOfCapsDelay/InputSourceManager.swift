@@ -1,6 +1,7 @@
 import Cocoa
 import InputMethodKit
 
+@MainActor
 enum InputSourceManager {
     static var currentInputSource: Language {
         if Language.korean.inputSource!.isSelected {
@@ -27,12 +28,12 @@ enum InputSourceManager {
         
         // Workaround for TISSelectInputSource KCJV issue
         if language != .english {
-            TISSelectInputSource(Language.english.inputSource!)
+            Language.select(language: .english)
         }
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.001) { // 씹힘 방지를 위해 딜레이
-            TISSelectInputSource(Language.english.inputSource!)
-            TISSelectInputSource(language.inputSource!)
+            Language.select(language: .english)
+            Language.select(inputSource: language.inputSource!)
             
             if language == .korean {
                 if !language.isGuremTIS {
@@ -43,8 +44,8 @@ enum InputSourceManager {
                         if !currentTIS.id.hasSuffix("Hangul") &&
                             currentTIS.id != language.inputSource!.id {
                             logger.info("씹힘 감지 다시시도")
-                            TISSelectInputSource(Language.english.inputSource!)
-                            TISSelectInputSource(language.inputSource!)
+                            Language.select(language: .english)
+                            Language.select(inputSource: language.inputSource!)
                         }
                     }
                 }
@@ -58,15 +59,16 @@ enum InputSourceManager {
     static func rapidDummyAction() {
         let current = currentInputSource
         if current == .english {
-            TISSelectInputSource(Language.korean.inputSource!)
-            TISSelectInputSource(Language.english.inputSource!)
+            Language.select(language: .korean)
+            Language.select(language: .english)
         } else {
-            TISSelectInputSource(Language.english.inputSource!)
-            TISSelectInputSource(current.inputSource!)
+            Language.select(language: .english)
+            Language.select(inputSource: current.inputSource!)
         }
     }
     
-    struct Language: Equatable {
+    @MainActor
+    struct Language: @MainActor Equatable {
         let inputSource: TISInputSource?
         
         /// A cache to avoid to repeating `String.contain(_:)`
@@ -80,6 +82,17 @@ enum InputSourceManager {
             let inputSources = TISCreateInputSourceList(nil, false).takeRetainedValue() as! [TISInputSource]
             return inputSources
         }()
+        
+        // NOTE: Do not call `TISSelectInputSource` directly <- system framework may check running queue
+        /// Assure run in main actor
+        static func select(inputSource: TISInputSource) {
+            TISSelectInputSource(inputSource)
+        }
+        
+        /// Assure run in main actor
+        static func select(language: Language) {
+            TISSelectInputSource(language.inputSource!)
+        }
         
         static let korean = {
             for source in inputSources {
@@ -125,6 +138,7 @@ enum InputSourceManager {
     }
 }
 
+@MainActor
 extension TISInputSource {
     private func getProperty(_ key: CFString) -> AnyObject? {
         guard let cfType = TISGetInputSourceProperty(self, key) else { return nil }

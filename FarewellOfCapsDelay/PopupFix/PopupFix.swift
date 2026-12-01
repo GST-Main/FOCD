@@ -2,7 +2,7 @@ import Foundation
 import Combine
 
 final class PopupFix {
-    let inputManager = InputManager.shared
+    let inputManager: InputManager
     let appObserver = ApplicationObserver.global
     
     var isRunning: Bool {
@@ -13,7 +13,11 @@ final class PopupFix {
     private var PDM = false
     private var lastAttack: Date = .now
     
-    private init() {}
+    @MainActor
+    private init() {
+        inputManager = .shared
+    }
+    @MainActor
     static let shared = PopupFix()
     
     func start() {
@@ -23,7 +27,7 @@ final class PopupFix {
         
         // Not on PDM
         appObserver.windowCreationPublisher
-            .subscribe(on: DispatchQueue.global())
+            .receive(on: DispatchQueue.main)
             .filter { [weak self] _ in
                 guard let self else { return false }
                 
@@ -45,7 +49,6 @@ final class PopupFix {
                 return true
             }
             .filterPopup()
-            .receive(on: DispatchQueue.main)
             .sink { [weak self] popup in
                 Task {
                     await self?.enterPDM(with: popup)
@@ -88,7 +91,7 @@ final class PopupFix {
         popup.setPosition(to: hiddenPosition)
         
         if -lastAttack.timeIntervalSinceNow > 3.0 { // throttle
-            InputSourceManager.rapidDummyAction()
+            await InputSourceManager.rapidDummyAction()
             lastAttack = .now
         }
         

@@ -10,6 +10,7 @@ final class InputManager {
     
     @Published var lastCapslockPressedTime: Date = Date()
     
+    @MainActor
     private init() {
         _ = InputSourceManager.currentInputSource // Initialize static variable
         if InputSourceManager.Language.japanese.inputSource != nil {
@@ -21,8 +22,12 @@ final class InputManager {
         }
     }
     
+    @MainActor
     public static let shared = InputManager()
+}
 
+@MainActor
+extension InputManager {
     func start() {
         let hid = IOHIDManagerCreate(kCFAllocatorDefault, 0)
         
@@ -131,8 +136,11 @@ final class InputManager {
             }
         }
     }
-    
-    private func setCapslockState(_ state: Bool) {
+}
+
+// MARK: Internal
+private extension InputManager {
+    func setCapslockState(_ state: Bool) {
         var ioConnect: io_connect_t = .init(0)
         let ioService = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching(kIOHIDSystemClass))
         IOServiceOpen(ioService, mach_task_self_, UInt32(kIOHIDParamConnectType), &ioConnect)
@@ -142,7 +150,7 @@ final class InputManager {
     }
     
     // Unused
-    private func getCapslockState() -> Bool {
+    func getCapslockState() -> Bool {
         var ioConnect: io_connect_t = .init(0)
         let ioService = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching(kIOHIDSystemClass))
         IOServiceOpen(ioService, mach_task_self_, UInt32(kIOHIDParamConnectType), &ioConnect)
@@ -155,7 +163,7 @@ final class InputManager {
         return modifierLockState
     }
     
-    private struct Keys {
+    struct Keys {
         static let capsLock: UInt32 = 0x39
         static let lShift: UInt32 = 0xE1
         static let rShift: UInt32 = 0xE5
@@ -163,7 +171,7 @@ final class InputManager {
         static let rOption: UInt32 = 0xE6
     }
     
-    private enum KeyState {
+    enum KeyState {
         case keyDown, keyUp
     }
 }
