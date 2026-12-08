@@ -47,3 +47,9 @@ xcuserdata/
 !*.xcworkspace/contents.xcworkspacedata
 /*.gcno
 **/xcshareddata/WorkspaceSettings.xcsettings
+
+# Distribution output
+/dist/
+
+# Local distribution settings
+.env
